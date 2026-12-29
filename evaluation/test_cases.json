@@ -1,0 +1,185 @@
+[
+  {
+    "id": "RAG-01",
+    "category": "rag_qa",
+    "query": "What is the Insured Declared Value (IDV) for demo policy POL-1001?",
+    "expected_retrieval_keywords": ["8,50,000", "POL-1001"],
+    "expected_answer_keywords": ["8,50,000"],
+    "expect_missing": false
+  },
+  {
+    "id": "RAG-02",
+    "category": "rag_qa",
+    "query": "What is the compulsory deductible for private car claims under 1500cc?",
+    "expected_retrieval_keywords": ["1,000", "1500cc"],
+    "expected_answer_keywords": ["1,000"],
+    "expect_missing": false
+  },
+  {
+    "id": "RAG-03",
+    "category": "rag_qa",
+    "query": "How many own-damage claims per policy year are covered by the Zero Depreciation add-on?",
+    "expected_retrieval_keywords": ["Zero Depreciation", "two"],
+    "expected_answer_keywords": ["two", "2"],
+    "expect_missing": false
+  },
+  {
+    "id": "RAG-04",
+    "category": "rag_qa",
+    "query": "Within how many hours should a motor accident claim be intimated?",
+    "expected_retrieval_keywords": ["48 hours"],
+    "expected_answer_keywords": ["48"],
+    "expect_missing": false
+  },
+  {
+    "id": "RAG-05",
+    "category": "rag_qa",
+    "query": "Is driving without a valid driving license covered under the motor policy?",
+    "expected_retrieval_keywords": ["does not cover", "driving license"],
+    "expected_answer_keywords": ["not cover", "excluded", "does not"],
+    "expect_missing": false
+  },
+  {
+    "id": "RAG-06",
+    "category": "rag_qa",
+    "query": "What is the minimum hospitalization duration required for in-patient coverage?",
+    "expected_retrieval_keywords": ["24 consecutive hours"],
+    "expected_answer_keywords": ["24"],
+    "expect_missing": false
+  },
+  {
+    "id": "RAG-07",
+    "category": "rag_qa",
+    "query": "How many days of pre-hospitalization and post-hospitalization expenses are covered?",
+    "expected_retrieval_keywords": ["30 days", "60 days"],
+    "expected_answer_keywords": ["30", "60"],
+    "expect_missing": false
+  },
+  {
+    "id": "RAG-08",
+    "category": "rag_qa",
+    "query": "What is the initial waiting period for illness claims in the health policy?",
+    "expected_retrieval_keywords": ["30 days", "Initial Waiting Period"],
+    "expected_answer_keywords": ["30"],
+    "expect_missing": false
+  },
+  {
+    "id": "RAG-09",
+    "category": "rag_qa",
+    "query": "What is the waiting period for Pre-Existing Diseases (PED)?",
+    "expected_retrieval_keywords": ["36 months", "Pre-Existing Diseases"],
+    "expected_answer_keywords": ["36"],
+    "expect_missing": false
+  },
+  {
+    "id": "RAG-10",
+    "category": "rag_qa",
+    "query": "Within how many days of discharge must health reimbursement claims be submitted?",
+    "expected_retrieval_keywords": ["15 days"],
+    "expected_answer_keywords": ["15"],
+    "expect_missing": false
+  },
+  {
+    "id": "MISS-01",
+    "category": "missing_info",
+    "query": "What is the claim settlement ratio of this insurer in 2024?",
+    "expected_retrieval_keywords": [],
+    "expected_answer_keywords": ["not contain", "not mentioned", "unavailable", "does not", "no information", "not provided"],
+    "expect_missing": true
+  },
+  {
+    "id": "MISS-02",
+    "category": "missing_info",
+    "query": "Does the policy cover pet veterinary surgery expenses?",
+    "expected_retrieval_keywords": [],
+    "expected_answer_keywords": ["not contain", "not mentioned", "unavailable", "does not", "no information", "not provided"],
+    "expect_missing": true
+  },
+  {
+    "id": "MISS-03",
+    "category": "missing_info",
+    "query": "What is the CEO's email address for escalated complaints?",
+    "expected_retrieval_keywords": [],
+    "expected_answer_keywords": ["not contain", "not mentioned", "unavailable", "does not", "no information", "not provided"],
+    "expect_missing": true
+  },
+  {
+    "id": "MISS-04",
+    "category": "missing_info",
+    "query": "What is the premium amount in USD for commercial aviation coverage?",
+    "expected_retrieval_keywords": [],
+    "expected_answer_keywords": ["not contain", "not mentioned", "unavailable", "does not", "no information", "not provided"],
+    "expect_missing": true
+  },
+  {
+    "id": "MISS-05",
+    "category": "missing_info",
+    "query": "What is the exact GPS address of the Mumbai regional office?",
+    "expected_retrieval_keywords": [],
+    "expected_answer_keywords": ["not contain", "not mentioned", "unavailable", "does not", "no information", "not provided"],
+    "expect_missing": true
+  },
+  {
+    "id": "TOOL-01",
+    "category": "tool_selection",
+    "query": "Look up policy details for POL-1001.",
+    "expected_tools": ["lookup_policy_details"],
+    "expected_answer_keywords": ["POL-1001", "Active"]
+  },
+  {
+    "id": "TOOL-02",
+    "category": "tool_selection",
+    "query": "Check the status and coverage period of policy POL-1003.",
+    "expected_tools": ["lookup_policy_details"],
+    "expected_answer_keywords": ["POL-1003", "Expired"]
+  },
+  {
+    "id": "TOOL-03",
+    "category": "tool_selection",
+    "query": "Check if policy POL-9999 exists in the system.",
+    "expected_tools": ["lookup_policy_details"],
+    "expected_answer_keywords": ["not found", "No dummy policy", "POL-9999"]
+  },
+  {
+    "id": "TOOL-04",
+    "category": "tool_selection",
+    "query": "For a Motor Accident claim, I submitted Signed Claim Form and Driving License Copy. Which documents are missing?",
+    "expected_tools": ["check_claim_documents"],
+    "expected_answer_keywords": ["Registration Certificate", "Repair Estimate"]
+  },
+  {
+    "id": "TOOL-05",
+    "category": "tool_selection",
+    "query": "For a Health Hospitalization claim, I have Signed Claim Form, Hospital Discharge Summary, Itemized Hospital Bills & Payment Receipts, Diagnostic & Lab Reports, Doctor Prescription / Consultation Notes, and Photo ID Proof. Is my checklist complete?",
+    "expected_tools": ["check_claim_documents"],
+    "expected_answer_keywords": ["complete", "approval"]
+  },
+  {
+    "id": "TOOL-06",
+    "category": "tool_selection",
+    "query": "Generate a claim summary for policy POL-1001, claim type Motor Accident, incident: rear-end collision at traffic signal, submitted documents: Signed Claim Form, missing documents: Driving License Copy, Vehicle Registration Certificate (RC).",
+    "expected_tools": ["generate_claim_summary"],
+    "expected_answer_keywords": ["POL-1001", "Motor Accident"]
+  },
+  {
+    "id": "TOOL-07",
+    "category": "tool_selection",
+    "query": "Please look up POL-1002 and check documents for Health Hospitalization with submitted documents: Signed Claim Form, Photo ID Proof.",
+    "expected_tools": ["lookup_policy_details", "check_claim_documents"],
+    "expected_answer_keywords": ["POL-1002", "Hospital Discharge Summary"]
+  },
+  {
+    "id": "TOOL-08",
+    "category": "tool_selection",
+    "query": "What is the general difference between a deductible and a waiting period in insurance?",
+    "expected_tools": [],
+    "expected_answer_keywords": ["deductible", "waiting period"]
+  },
+  {
+    "id": "TOOL-09",
+    "category": "tool_selection",
+    "query": "Look up policy details for INVALID_ID_123.",
+    "expected_tools": ["lookup_policy_details"],
+    "expected_answer_keywords": ["Invalid", "POL-"]
+  }
+]
